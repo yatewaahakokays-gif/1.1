@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Page</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-color: #299ed4;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 1s ease;
+            position: relative;
+        }
+        
+        .logo {
+            max-width: 50%;
+            height: auto;
+            margin-top: 40vh;
+        }
+        
+        .korean-text {
+            color: white;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.6vw;
+            margin-top: 1vh;
+            text-align: center;
+            width: 90%;
+        }
+        
+        .loading-container {
+            position: absolute;
+            bottom: 7vh;
+            left: 0;
+            right: 0;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .loading-text {
+            color: white;
+            font-family: 'Arial', sans-serif;
+            font-size: 1.4vw;
+            font-weight: bold;
+            display: inline-block;
+            position: relative;
+        }
+        
+        .dots {
+            display: inline-block;
+            position: absolute;
+            text-align: left;
+        }
+        
+        .copyright {
+            color: white;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.6vw;
+            position: absolute;
+            bottom: 2vh;
+            text-align: center;
+            width: 90%;
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                max-width: 70%;
+                margin-top: 35vh;
+            }
+            .loading-container {
+                bottom: 8vh;
+            }
+            .loading-text {
+                font-size: 4vw;
+            }
+            .korean-text {
+                font-size: 2.5vw;
+                margin-top: 2vh;
+            }
+            .copyright {
+                font-size: 2vw;
+                bottom: 3vh;
+            }
+        }
+        
+        @media (min-width: 481px) and (max-width: 1024px) {
+            .logo {
+                max-width: 60%;
+            }
+            .loading-text {
+                font-size: 2.5vw;
+            }
+            .korean-text {
+                font-size: 1.5vw;
+            }
+            .copyright {
+                font-size: 1.2vw;
+            }
+        }
+        
+        @media (min-width: 1025px) {
+            .loading-text {
+                font-size: 1.4vw;
+            }
+            .korean-text {
+                font-size: 0.8vw;
+            }
+            .copyright {
+                font-size: 0.6vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <img src="1tem.png" alt="Logo" class="logo">
+    <div class="korean-text">아이템거래NO.1 아이템매니아</div>
+    <div class="loading-container">
+        <div class="loading-text">로딩중<span class="dots">...</span></div>
+    </div>
+    <div class="copyright">COPYRIGHT(C) IMI CORP.ALL RIGHTS RESERVED.</div>
+    <script>
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+            
+            // 省略号动画效果
+            const dots = document.querySelector('.dots');
+            let dotsCount = 3;
+            
+            setInterval(() => {
+                dotsCount = (dotsCount % 3) + 1;
+                let dotsText = '';
+                for (let i = 0; i < dotsCount; i++) {
+                    dotsText += '.';
+                }
+                dots.textContent = dotsText;
+            }, 500);
+        });
+    </script>
+</body>
+</html> 
